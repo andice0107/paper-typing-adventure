@@ -1327,7 +1327,7 @@ body::before {
             <select id="set-alpha-case">
               <option value="lower">只練小寫 (a ~ z)</option>
               <option value="upper">只練大寫 (A ~ Z)</option>
-              <option value="mixed">大小寫混合</option>
+              <option value="mixed">大小寫混合（自動排除易混淆的 I 與 l，只出 i、L）</option>
             </select>
           </div>
           <div class="form-row">
@@ -2026,7 +2026,11 @@ const DATA_COMMON_ZY = {"一":"ㄧ","丁":"ㄉㄧㄥ","七":"ㄑㄧ","丈":"ㄓ�
       else if (settings.alphaRow === 'bottom') letters = 'zxcvbnm';
 
       for (const ch of letters) {
-        if (settings.alphaCase === 'lower' || settings.alphaCase === 'mixed') {
+        // 大小寫混合模式：大寫 I 與小寫 l 易混淆，只出小寫 i 與大寫 L
+        const skipLower = settings.alphaCase === 'mixed' && ch === 'l';
+        const skipUpper = settings.alphaCase === 'mixed' && ch === 'i';
+
+        if ((settings.alphaCase === 'lower' || settings.alphaCase === 'mixed') && !skipLower) {
           pool.push({
             kind: 'alpha',
             rawText: ch,
@@ -2036,7 +2040,7 @@ const DATA_COMMON_ZY = {"一":"ㄧ","丁":"ㄉㄧㄥ","七":"ㄑㄧ","丈":"ㄓ�
             isEng: true
           });
         }
-        if (settings.alphaCase === 'upper' || settings.alphaCase === 'mixed') {
+        if ((settings.alphaCase === 'upper' || settings.alphaCase === 'mixed') && !skipUpper) {
           const up = ch.toUpperCase();
           pool.push({
             kind: 'alpha',
