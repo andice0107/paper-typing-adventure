@@ -1142,10 +1142,13 @@ body::before {
     </article>
   </main>
 
-  <!-- 底部操作提示列 -->
+  <!-- 底部操作提示與版權宣告列 -->
   <footer class="home-footer">
-    <span id="home-footer-tip">💡 小提示：可自由切換「⌨️ 鍵位直按（免切輸入法，一聲按空白鍵）」或「🖥 電腦系統輸入法（用電腦自己的注音／倉頡／英文輸入法選字打字）」！</span>
-    <span>⏸ 遊戲中隨時可按 <b>Esc</b> 暫停、回設定或回首頁</span>
+    <span id="home-footer-tip">💡 可切換「🖥 電腦系統輸入法」或「⌨️ 鍵位直按」，遊戲中按 <b>Esc</b> 可暫停／切換輸入法</span>
+    <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;">
+      <span>© 2026 <b>Andice Tai</b> 版權所有</span>
+      <button class="chip-btn" id="btn-open-copyright" style="padding:2px 10px;font-size:12px;">📜 版權與授權說明</button>
+    </span>
   </footer>
 </section>
 
@@ -1492,6 +1495,37 @@ body::before {
     <div class="modal-footer">
       <button class="paper-btn coral" id="btn-lb-clear" style="margin-right:auto;">🗑 清除紀錄</button>
       <button class="paper-btn mint" id="btn-lb-ok">確定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 版權宣告與授權說明彈窗 ==================== -->
+<div class="modal-backdrop" id="modal-copyright">
+  <div class="paper-modal narrow">
+    <div class="modal-header">
+      <h3 class="modal-title">📜 版權宣告與授權說明</h3>
+      <button class="paper-btn" id="btn-copy-close">✕ 關閉</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-card" style="background:linear-gradient(180deg,#FFFDF7 0%,#FFF6E3 100%);gap:8px;">
+        <div style="font-size:18px;font-weight:900;color:#3B2F2A;">紙藝奇兵・鍵盤打字大冒險</div>
+        <div style="font-size:15px;font-weight:900;color:#D94848;">© 2026 Andice Tai. All Rights Reserved.</div>
+        <div class="hint-note" style="font-size:13.5px;color:#3B2F2A;">
+          • <b>作者</b>：Andice Tai<br/>
+          • <b>授權使用範圍</b>：本網頁工具為原創教學設計，歡迎教師與學生於課堂教學及自主練習免費使用；未經作者書面授權，請勿用於商業販售、營利或改作後再散布。
+        </div>
+      </div>
+      <div class="setting-card" style="gap:6px;">
+        <h4 style="font-size:14.5px;">📚 引用資料與字型授權標示</h4>
+        <div class="hint-note">
+          • <b>國字注音字型</b>：內嵌「ㄅ字嗨注音標楷」（Bpmf Zihi Kai Std，ButTaiwan/bpmfvs），依 SIL Open Font License 1.1 授權使用。<br/>
+          • <b>預設中文字庫</b>：參考中華民國教育部《國小學童常用字詞調查報告書》字頻總表前 300 常用字。<br/>
+          • <b>預設英文字庫</b>：參考教育部《國民中小學基本英語字彙 1200 字》精選國小基礎 100 單字。
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="paper-btn mint" id="btn-copy-ok">確定</button>
     </div>
   </div>
 </div>
@@ -4454,6 +4488,11 @@ const DATA_COMMON_ZY = {"一":"ㄧ","丁":"ㄉㄧㄥ","七":"ㄑㄧ","丈":"ㄓ�
       openLeaderboardModal();
       refreshHomeSummary();
     });
+
+    // 版權宣告視窗
+    document.getElementById('btn-open-copyright').addEventListener('click', () => openModal('modal-copyright'));
+    document.getElementById('btn-copy-close').addEventListener('click', closeAllModals);
+    document.getElementById('btn-copy-ok').addEventListener('click', closeAllModals);
   }
 
   function openCustomModal() {
