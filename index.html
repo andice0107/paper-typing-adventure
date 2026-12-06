@@ -109,18 +109,21 @@ body::before {
 .paper-btn.berry { background: var(--berry); color: #FFF; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
 .paper-btn.peach { background: var(--peach); color: #FFF; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
 
-/* ==================== 首頁（100vw 滿版無左右留白） ==================== */
+/* ==================== 首頁（100vw 滿版無左右留白，內容可隨畫面自適應調整且不裁切） ==================== */
 #screen-home {
   position: relative;
+  height: 100vh;
+  height: 100dvh;
   justify-content: space-between;
   padding: 12px 18px 14px 18px;
   gap: 12px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* 首頁底層剪紙雲朵與遠山裝飾 */
 .home-bg-decor {
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
@@ -140,6 +143,7 @@ body::before {
 /* 頂部剪紙橫幅列 */
 .home-topbar {
   width: 100%;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,6 +192,7 @@ body::before {
 /* 快速設定帶（橫跨全寬，老師一秒切換程度、輸入方式、內容與無限錯誤） */
 .quick-config-strip {
   width: 100%;
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: 1.15fr 0.95fr 1.45fr auto;
   gap: 10px;
@@ -286,13 +291,12 @@ body::before {
   transform: translateX(24px);
 }
 
-/* 四大遊戲模式卡片（100% 滿寬四欄網格，絕無左右留白） */
+/* 四大遊戲模式卡片（100% 滿寬四欄網格，絕無左右留白，依畫面自適應不裁切文字與按鈕） */
 .modes-grid {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -300,12 +304,13 @@ body::before {
   position: relative;
   border: 4px solid #FFFFFF;
   border-radius: 26px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 8px 0 rgba(59, 47, 42, 0.2), 0 14px 28px rgba(59, 47, 42, 0.14);
   transition: transform 0.14s cubic-bezier(.2,.8,.2,1), box-shadow 0.14s ease;
 }
@@ -332,9 +337,8 @@ body::before {
 
 .mode-art {
   width: 100%;
-  flex: 1;
-  min-height: 110px;
-  max-height: 210px;
+  flex: 0 1 auto;
+  height: clamp(88px, 16vh, 185px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -342,12 +346,15 @@ body::before {
 .mode-art svg {
   width: 100%;
   height: 100%;
-  max-height: 185px;
+  max-height: 100%;
   filter: drop-shadow(0 6px 0 rgba(59, 47, 42, 0.15));
 }
 .mode-info {
   position: relative;
   z-index: 1;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
   background: rgba(255, 253, 247, 0.92);
   border: 3px solid #FFFFFF;
   border-radius: 18px;
@@ -358,8 +365,9 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .mode-name {
   margin: 0;
@@ -374,18 +382,22 @@ body::before {
   padding: 3px 9px;
   border-radius: 999px;
   border: 2px solid #FFF;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .mode-desc {
+  flex: 1 0 auto;
   margin: 0 0 10px 0;
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: clamp(13.5px, 0.95vw, 15px);
+  line-height: 1.48;
   font-weight: 700;
   color: var(--ink-soft);
 }
 .mode-play-cta {
   width: 100%;
+  flex-shrink: 0;
   text-align: center;
-  padding: 8px 0;
+  padding: 8px 10px;
   border-radius: 12px;
   font-weight: 900;
   font-size: 16px;
@@ -401,10 +413,12 @@ body::before {
 /* 首頁底部摘要列 */
 .home-footer {
   width: 100%;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   background: rgba(255, 253, 247, 0.9);
   border: 3px solid #FFFFFF;
   border-radius: 16px;
@@ -906,11 +920,25 @@ body::before {
   box-shadow: 0 3px 0 rgba(201, 42, 42, 0.2);
 }
 
+@media (max-height: 820px) {
+  #screen-home { padding: 10px 16px; gap: 8px; }
+  .home-topbar { padding: 8px 16px; }
+  .quick-box { padding: 8px 14px; gap: 5px; }
+  .mode-card { padding: 12px 14px; gap: 8px; }
+  .mode-art { height: clamp(76px, 14vh, 145px); }
+}
+
 @media (max-width: 1050px) {
-  .modes-grid { grid-template-columns: repeat(2, 1fr); }
+  .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quick-config-strip { grid-template-columns: 1fr; }
   .settings-grid { grid-template-columns: 1fr; }
   .kb-side-decor { display: none; }
+}
+
+@media (max-width: 640px) {
+  #screen-home { padding: 10px 12px; gap: 10px; }
+  .modes-grid { grid-template-columns: 1fr; }
+  .mode-art { height: 110px; }
 }
 
   </style>
